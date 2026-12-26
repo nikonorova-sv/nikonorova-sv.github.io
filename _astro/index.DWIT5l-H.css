@@ -1,0 +1,770 @@
+:root {
+  --editor-ink: #292f25;
+  --editor-muted: #565e51;
+  --editor-base: #e5e1da;
+  --editor-shade: #ded9d1;
+  --editor-paper: #f2eee7;
+  --editor-field: #fbfafa;
+  --editor-line: #b8b2a7;
+  --editor-font: 'IBM Plex Mono', monospace;
+  color-scheme: light;
+}
+
+body:has(#nc-root) {
+  margin: 0;
+  color: var(--editor-ink);
+  background: url("data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='144'%20height='144'%20viewBox='0%200%20144%20144'%3e%3cfilter%20id='grain'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3e%3cfeTurbulence%20type='fractalNoise'%20baseFrequency='.24%20.51'%20numOctaves='3'%20seed='12'%20stitchTiles='stitch'/%3e%3cfeColorMatrix%20type='saturate'%20values='0'/%3e%3c/filter%3e%3cpath%20fill='%23fff'%20d='M0%200h144v144H0z'%20filter='url(%23grain)'/%3e%3c/svg%3e") 0 0 / 96px 96px, var(--editor-base);
+  background-blend-mode: soft-light;
+}
+
+#nc-root,
+#nc-root :is(button, input, textarea, select, [role='button']) {
+  font-family: var(--editor-font);
+}
+
+#nc-root :is(a, button, input, textarea, select, [role='button']):focus-visible,
+body > .work-editor-footer button:focus-visible {
+  outline: 2px solid var(--editor-ink);
+  outline-offset: 3px;
+}
+
+#nc-root :is([class*='-AppMainContainer'], [class*='-CollectionMain'], [class*='-EditorContainer']) {
+  color: var(--editor-ink);
+  background: var(--editor-base);
+}
+
+#nc-root :is([class*='-AppHeaderContent'], [class*='-ToolbarContainer'], [class*='-EditorControlBar']) {
+  color: var(--editor-ink);
+  background: var(--editor-paper);
+}
+
+#nc-root :is([class*='-SidebarContainer'], [class*='-ListCard'], [class*='-GridCard']) {
+  color: var(--editor-ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#nc-root [class*='-SidebarContainer'] { background: var(--editor-paper); }
+#nc-root :is([class*='-ListCard'], [class*='-GridCard']) { background: transparent; }
+@media (hover: hover) {
+  #nc-root li:is([class*='-ListCard'], [class*='-GridCard']):hover { background: var(--editor-paper); }
+}
+
+#nc-root li[class*='-ListCard'] { border-bottom: 1px solid var(--editor-line); }
+#nc-root li.work-order-first { border-top: 1px solid var(--editor-line); }
+#nc-root [class*='-CollectionMain'] [class*='-CardsGrid'] { row-gap: 0; }
+#nc-root [class*='-CollectionMain'] [class*='-CardsGrid'] > li { margin-block: 0; }
+#nc-root [class*='-ListCardLink'] { padding-block: 11px; text-decoration: none; }
+#nc-root [class*='-ListCardTitle'] { color: var(--editor-ink); font-size: 14px; }
+
+#nc-root :is([class*='-LoginButton'], [class*='-CollectionTopNewButton'], [class*='-PublishButton'], [class*='-SaveButton']) {
+  color: var(--editor-paper);
+  background: var(--editor-ink);
+  border-radius: 0;
+}
+
+#nc-root :is([class*='-LoginButton'], [class*='-CollectionTopNewButton'], [class*='-PublishButton'], [class*='-SaveButton']):hover {
+  background: #41483d;
+}
+
+#nc-root [class*='-ControlPaneContainer'] {
+  max-width: 920px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 40px);
+}
+
+#nc-root :is(input:not([type='checkbox'], [type='radio']), textarea, [role='combobox']) {
+  color: var(--editor-ink);
+  background-color: var(--editor-paper);
+  border-color: var(--editor-line);
+  border-radius: 0;
+}
+
+#nc-root textarea { line-height: 1.65; }
+#nc-root textarea[id^='body-field'] { min-height: 14rem; }
+#nc-root .footnote-lines { display: block; width: 100%; padding: .65rem; resize: vertical; }
+#nc-root .footnote-marker-button {
+  margin-block-end: .25rem;
+  padding: .25rem .6rem;
+  border: 0;
+  background: var(--editor-paper);
+  color: var(--editor-ink);
+  cursor: pointer;
+}
+#nc-root .footnote-marker-button:hover { background: var(--editor-shade); }
+#nc-root [class*='-FieldLabel'] { color: var(--editor-ink); font-size: 14px; text-transform: none; }
+#nc-root [class*='-FieldLabel'] > span, #nc-root .field-optional-note { opacity: .3; }
+#nc-root [class*='-ControlHint'] { color: var(--editor-muted); }
+
+#nc-root [class*='-AppHeaderContent'] > nav,
+#nc-root [class*='-AppHeaderActions'] > :has([class*='-AppHeaderQuickNewButton']),
+#nc-root [class*='-CollectionContainer'] > [class*='-SidebarContainer'] {
+  display: none;
+}
+
+#nc-root header[class*='-AppHeader-'],
+#nc-root [class*='-AppHeaderContent'] {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#nc-root [class*='-AppHeaderContent'] { justify-content: flex-end; }
+#nc-root [class*='-CollectionContainer'] > [class*='-CollectionMain'] { flex: 1; min-width: 0; }
+#nc-root [class*='-CollectionTopHeading'] { display: none; }
+#nc-root [class*='-CollectionTopContainer'] { position: relative; margin-bottom: .5rem; padding-block: 0; background: transparent; border: 0; box-shadow: none; }
+#nc-root [class*='-CollectionTopRow'] { justify-content: flex-end; }
+
+#nc-root [class*='-CollectionTopContainer'] { inline-size: 100%; max-width: none; margin-inline: 0; padding-inline: 0; }
+#nc-root [class*='-CollectionTopNewButton'] { white-space: nowrap; }
+#nc-root:has([class*='-CollectionTopNewButton']) header[class*='-AppHeader-'] { pointer-events: none; }
+#nc-root [class*='-AppHeaderActions'] { pointer-events: auto; }
+
+#nc-root [data-slate-editor] > p.editor-dialogue:has(+ p.editor-dialogue) { margin-bottom: .15em; }
+#nc-root [data-slate-editor] > p.editor-dialogue + p.editor-dialogue { margin-top: 0; }
+
+@media (max-width: 800px) {
+  #nc-root :is([class*='-EditorContainer'], [class*='-ToolbarContainer']) {
+    min-width: 0;
+  }
+
+  #nc-root :is([class*='-ToolbarSectionMain'], [class*='-ToolbarSubSectionFirst'], [class*='-ToolbarSectionMeta']) {
+    min-width: 0;
+  }
+
+  #nc-root [class*='-ToolbarSectionMeta'] {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+#nc-root .work-kind {
+  display: inline-flex;
+  border: 1px solid var(--editor-line);
+  background: var(--editor-paper);
+}
+
+#nc-root .work-kind label {
+  position: relative;
+  cursor: pointer;
+}
+
+#nc-root .work-kind input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+#nc-root .work-kind span {
+  display: block;
+  padding: .65rem 1rem;
+}
+
+#nc-root .work-kind input:checked + span {
+  color: var(--editor-paper);
+  background: var(--editor-ink);
+  box-shadow: 0 0 0 1px var(--editor-ink);
+}
+
+#nc-root .work-kind input:focus-visible + span {
+  outline: 2px solid var(--editor-ink);
+  outline-offset: 3px;
+}
+
+#nc-root:not(:has(.work-kind input[value='essays']:checked))
+  [class*='-ControlContainer']:has(> [class*='-ControlTopbar'] > label:is(
+    [for^='category-field'], [for^='credits-field'], [for^='creditsEn-field']
+  )) {
+  display: none;
+}
+
+#nc-root label[for^='category-field'] > span {
+  display: none;
+}
+
+#nc-root [class*='-GroupHeading'] {
+  margin-block: 1.5rem .75rem;
+  color: var(--editor-ink);
+}
+
+#nc-root [id^='По разделам'] > [class*='-GroupHeading'] {
+  font-size: 0;
+}
+
+#nc-root [id='По разделамРассказы'] > [class*='-GroupHeading']::after {
+  content: 'Рассказы';
+  font-size: 16px;
+}
+#nc-root [id='По разделамРассказы'] > [class*='-GroupHeading'] { margin-block-start: .5rem; }
+@media (min-width: 900px) {
+  #nc-root [class*='-CollectionContainer'] > [class*='-CollectionMain'] {
+    max-width: 1000px;
+    margin-inline: auto;
+    padding-inline-start: 0;
+  }
+  #nc-root [class*='-CollectionMain'] [class*='-CardsGrid'] { margin-inline: 0; }
+  #nc-root [class*='-CollectionMain'] [class*='-CardsGrid'] > li {
+    inline-size: 100%;
+    flex-basis: 100%;
+    margin-inline: 0;
+  }
+}
+
+#nc-root [id^='По разделамО ']:not([id^='По разделамО '] ~ [id^='По разделамО '])::before {
+  content: 'Эссе';
+  display: block;
+  margin-block-start: 2rem;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#nc-root [id='По разделамО театре'] > [class*='-GroupHeading']::after { content: 'О театре'; }
+#nc-root [id='По разделамО кино'] > [class*='-GroupHeading']::after { content: 'О кино'; }
+#nc-root [id='По разделамО литературе'] > [class*='-GroupHeading']::after { content: 'О литературе'; }
+#nc-root [id^='По разделамО '] > [class*='-GroupHeading']::after {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (min-width: 1000px) {
+  #nc-root [class*='-CollectionMain']:has(> [id^='По разделам']) {
+    position: relative;
+    inset-inline-start: calc(-1 * clamp(0px, (100vw - 1036px) / 2, 60px));
+    margin-block-start: -66px;
+  }
+  #nc-root [class*='-CollectionMain'] > [id^='По разделам'] {
+    position: relative;
+    padding-inline-start: 200px;
+  }
+  #nc-root [class*='-CollectionMain'] > [id^='По разделам'] + [id^='По разделам'] {
+    margin-block-start: 48px;
+  }
+  #nc-root [id^='По разделам'] > [class*='-GroupHeading'],
+  #nc-root [id^='По разделамО ']:not([id^='По разделамО '] ~ [id^='По разделамО '])::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    margin: 0;
+    line-height: 1.3;
+  }
+  #nc-root [id^='По разделамО ']:not([id^='По разделамО '] ~ [id^='По разделамО ']) > [class*='-GroupHeading'] {
+    inset-block-start: 1.9rem;
+  }
+}
+
+#nc-root .inline-work-order-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-block: 1rem .5rem;
+}
+
+body > .work-editor-footer button,
+#nc-root .inline-work-order-bar button,
+#nc-root .inline-work-order-actions button {
+  padding: .35rem .65rem;
+  border: 1px solid var(--editor-line);
+  background: var(--editor-paper);
+  color: var(--editor-ink);
+  cursor: pointer;
+}
+
+body > .work-editor-footer button:not(:disabled),
+#nc-root .inline-work-order-bar button:not(:disabled) {
+  background: var(--editor-ink);
+  color: var(--editor-paper);
+}
+body > .work-editor-footer > button,
+#nc-root .inline-work-order-bar > button { inline-size: 9rem; min-block-size: 36px; font: 14px/1.5 var(--editor-font); }
+
+#nc-root :is(.inline-work-order-bar, .inline-work-order-actions) button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+#nc-root li:has(> .inline-work-order-actions:not([hidden])) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+@media (width > 650px) {
+  #nc-root li:has(> .inline-work-order-actions:not([hidden])) [class*='-ListCardLink'] {
+    flex: 1;
+    min-width: 0;
+  }
+  #nc-root li:has(> .inline-work-order-actions:not([hidden])) [class*='-ListCardTitle'] {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+#nc-root .inline-work-order-actions:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  flex: none;
+  padding-inline-end: .65rem;
+}
+
+#nc-root .inline-work-order-grip {
+  flex: none;
+  margin-inline-start: .65rem;
+  padding: .35rem .5rem;
+  border: 0;
+  background: transparent;
+  color: var(--editor-ink);
+  font: inherit;
+  cursor: grab;
+}
+
+#nc-root .inline-work-order-grip:disabled { opacity: .45; cursor: default; }
+#nc-root li:has(> .can-reorder) > .inline-work-order-grip + [class*='-ListCardLink'] { padding-inline-start: .25rem; }
+#nc-root .work-order-dragging { opacity: .5; }
+#nc-root li[data-drop-position='before'] { box-shadow: inset 0 3px var(--editor-ink); }
+#nc-root li[data-drop-position='after'] { box-shadow: inset 0 -3px var(--editor-ink); }
+#nc-root .inline-work-order-status { color: var(--editor-muted); }
+#nc-root .inline-work-order-status:empty { display: none; }
+
+#nc-root [class*='-ControlContainer']:has(.collapsible-editor) > [class*='-ControlTopbar'] {
+  display: none;
+}
+
+#nc-root .collapsible-editor {
+  color: var(--editor-ink);
+  background: transparent;
+  border: 1px solid var(--editor-line);
+  padding: .75rem 1rem;
+}
+
+#nc-root .collapsible-editor summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: none;
+}
+#nc-root details > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  list-style: none;
+}
+#nc-root details > summary::-webkit-details-marker { display: none; }
+#nc-root details > summary::after { content: '▾'; flex: none; }
+#nc-root details[open] > summary::after { content: '▴'; }
+
+#nc-root .collapsible-editor p {
+  margin-block: .5rem 0;
+  color: var(--editor-muted);
+  font-size: .85rem;
+}
+
+#nc-root .translation-editor { margin-block-start: .85rem; }
+
+#nc-root li:not(:has(> .can-reorder)) > .inline-work-order-grip {
+  display: none;
+}
+
+#nc-root .inline-featured {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding-inline: .5rem;
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+#nc-root .inline-featured input {
+  appearance: none;
+  flex: none;
+  width: 1.8rem;
+  height: 1rem;
+  border: 1px solid var(--editor-muted);
+  border-radius: 1rem;
+  background: var(--editor-shade);
+  cursor: pointer;
+}
+
+#nc-root .inline-featured input[data-published] + span { inline-size: 12ch; }
+
+#nc-root .inline-featured input::before {
+  content: '';
+  display: block;
+  width: .65rem;
+  height: .65rem;
+  margin: .11rem;
+  border-radius: 50%;
+  background: var(--editor-muted);
+}
+
+#nc-root .inline-featured input:checked { background: var(--editor-ink); }
+#nc-root .inline-featured input:checked::before {
+  translate: .75rem;
+  background: var(--editor-paper);
+}
+
+#nc-root .publication-fields { margin-block-start: 16px; }
+
+#nc-root .publication-fields fieldset {
+  display: grid;
+  gap: .75rem;
+  margin: 0 0 .75rem;
+  padding: .8rem 1rem 1rem;
+  border: 1px solid var(--editor-line);
+  min-width: 0;
+}
+
+#nc-root .publication-fields :is(label, summary) { font-size: 10pt; }
+
+#nc-root .publication-fields label {
+  display: grid;
+  gap: .3rem;
+}
+
+#nc-root .publication-fields input {
+  width: 100%;
+  border: 1px solid var(--editor-line);
+  padding: .6rem;
+}
+
+#nc-root .publication-fields button {
+  justify-self: start;
+  padding: .4rem .7rem;
+  border: 1px solid var(--editor-line);
+  background: var(--editor-paper);
+  color: var(--editor-ink);
+  cursor: pointer;
+}
+
+#nc-root div:has(> [class*='-ControlContainer'] > [class*='-ControlTopbar'] > label[for^='section-field']) {
+  display: grid;
+  grid-template-columns: max-content max-content max-content minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(.85rem, 3vw, 2rem);
+}
+
+#nc-root div:has(> [class*='-ControlContainer'] > [class*='-ControlTopbar'] > label[for^='section-field']) > * {
+  grid-column: 1 / -1;
+}
+
+#nc-root div:has(> [class*='-ControlContainer'] > [class*='-ControlTopbar'] > label[for^='section-field'])
+  > [class*='-ControlContainer'] ~ [class*='-ControlContainer']:not(:has(> [class*='-ControlTopbar'] > label:is(
+    [for^='featured-field'], [for^='draft-field'], [for^='creditsEn-field'], [for^='bodyEn-field']
+  ))) {
+  margin-block-start: 48px;
+}
+
+#nc-root div:has(> [class*='-ControlContainer'] > [class*='-ControlTopbar'] > label[for^='section-field'])
+  > [class*='-ControlContainer']:has(> [class*='-ControlTopbar'] > label[for^='bodyEn-field'])
+  + [class*='-ControlContainer']:has(> [class*='-ControlTopbar'] > label[for^='publications-field']) {
+  margin-block-start: 24px;
+}
+
+#nc-root div:has(> [class*='-ControlContainer'] > [class*='-ControlTopbar'] > label[for^='section-field'])
+  > [class*='-ControlContainer']:has(> [class*='-ControlTopbar'] > label:is([for^='section-field'], [for^='featured-field'], [for^='draft-field'])) {
+  grid-column: auto;
+  margin-block-start: 1rem;
+}
+
+@media (max-width: 560px) {
+  #nc-root div:has(> [class*='-ControlContainer'] > [class*='-ControlTopbar'] > label[for^='section-field']) {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+  #nc-root div:has(> [class*='-ControlContainer'] > [class*='-ControlTopbar'] > label[for^='section-field'])
+    > [class*='-ControlContainer']:has(> [class*='-ControlTopbar'] > label[for^='section-field']) {
+    grid-column: 1 / -1;
+  }
+}
+
+#nc-root .inline-work-order-bar {
+  margin-block: 1.75rem 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--editor-line);
+}
+
+body > .work-editor-footer button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+body:has(> .work-editor-footer) #nc-root [class*='-ControlPaneContainer']:has(label[for^='title-field']) {
+  padding-bottom: calc(70px + env(safe-area-inset-bottom));
+}
+
+body > .work-editor-footer,
+#nc-root .inline-work-order-bar {
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 1.6rem max(1rem, calc((100% - 840px) / 2)) calc(1.6rem + env(safe-area-inset-bottom));
+  background: var(--editor-paper);
+  border-top: 1px solid var(--editor-line);
+}
+
+#nc-root [class*='-CollectionMain']:has(.inline-work-order-bar) {
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+}
+
+#nc-root .inline-work-order-bar {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+body:has(> .work-editor-footer) #nc-root [class*='-ToolbarContainer']
+  :is([class*='-PublishButton'], [class*='-PublishedButton'], [class*='-PublishedToolbarButton'], [class*='-BackStatus']) {
+  visibility: hidden;
+  position: absolute;
+}
+
+body > .work-editor-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  padding-inline: 1rem;
+}
+.work-editor-save { grid-area: 1 / 2; }
+.work-editor-publish { grid-area: 1 / 1; justify-self: end; }
+.work-editor-status {
+  grid-area: 1 / 3;
+  color: var(--editor-muted);
+  font: 12px/1.4 var(--editor-font);
+}
+.work-editor-status:empty { display: none; }
+@media (width <= 560px) {
+  body > .work-editor-footer { display: flex; flex-wrap: wrap; }
+  .work-editor-status { order: 1; }
+}
+
+#nc-root [class*='-ToolbarContainer'] [class*='-PreviewButtonContainer'] { display: none; }
+
+#nc-root [class*='-EditorContainer'] {
+  overflow: auto;
+  padding-block-start: 0;
+}
+
+#nc-root [class*='-EditorContainer'] > [class*='-ToolbarContainer'] {
+  position: relative;
+  background: var(--editor-paper);
+  box-shadow: none;
+}
+
+#nc-root [class*='-EditorContainer'] > [class*='-ToolbarContainer'] + div,
+#nc-root [class*='-EditorContainer'] [class*='-ControlPaneContainer'] {
+  height: auto;
+  overflow: visible;
+}
+
+#nc-root [class*='-EditorContainer'] [class*='-NoPreviewContainer'] { background: transparent; }
+
+#nc-root [class*='-ToolbarContainer'] :is([class*='-ToolbarSectionBackLink'], [class*='-ToolbarSectionMain'], [class*='-ToolbarSectionMeta']) {
+  border-inline-width: 0;
+}
+
+#nc-root [class*='-ToolbarContainer'] [class*='-ToolbarSectionBackLink'] {
+  align-self: center;
+  height: auto;
+  margin-inline-start: 1rem;
+  padding: .4rem .75rem;
+  border: 1px solid var(--editor-line);
+  color: var(--editor-ink);
+  text-decoration: none;
+}
+#nc-root [class*='-ToolbarSectionBackLink']:is(:hover, :focus-visible) { background: var(--editor-shade); }
+#nc-root [class*='-ToolbarSectionBackLink'] [class*='-BackCollection'] { color: inherit; font-size: 14px; font-weight: 500; }
+#nc-root [class*='-ToolbarSectionBackLink'] [class*='-BackArrow'] {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 12px;
+  margin-inline-end: 10px;
+  color: inherit;
+  font-size: 0;
+  rotate: 180deg;
+}
+#nc-root [class*='-ToolbarSectionBackLink'] [class*='-BackArrow']::before,
+#nc-root [class*='-ToolbarSectionBackLink'] [class*='-BackArrow']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  border-top: 2px solid currentColor;
+}
+#nc-root [class*='-ToolbarSectionBackLink'] [class*='-BackArrow']::before {
+  left: 0;
+  width: 18px;
+  transform: translateY(-50%);
+}
+#nc-root [class*='-ToolbarSectionBackLink'] [class*='-BackArrow']::after {
+  left: 10px;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #nc-root [class*='-ToolbarSectionBackLink'] [class*='-BackArrow']::before { transition: width 240ms ease-out; }
+  #nc-root [class*='-ToolbarSectionBackLink'] [class*='-BackArrow']::after { transition: transform 240ms ease-out; }
+  #nc-root [class*='-ToolbarSectionBackLink']:is(:hover, :focus-visible) [class*='-BackArrow']::before { width: 23px; }
+  #nc-root [class*='-ToolbarSectionBackLink']:is(:hover, :focus-visible) [class*='-BackArrow']::after { transform: translate(5px, -50%) rotate(45deg); }
+}
+
+:is(.work-delete-dialog, .work-validation-dialog) {
+  max-width: min(440px, calc(100% - 32px));
+  padding: 1.5rem;
+  border: 1px solid var(--editor-line);
+  background: var(--editor-paper);
+  color: var(--editor-ink);
+}
+:is(.work-delete-dialog, .work-validation-dialog)::backdrop { background: rgb(41 47 37 / 35%); }
+:is(.work-delete-dialog, .work-validation-dialog) h2 { margin: 0 0 1.25rem; font-size: 1rem; }
+:is(.work-delete-dialog, .work-validation-dialog) { text-align: center; }
+:is(.work-delete-dialog, .work-validation-dialog) form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+}
+:is(.work-delete-dialog, .work-validation-dialog) button {
+  padding: .5rem 1rem;
+  border: 1px solid var(--editor-line);
+  background: transparent;
+  color: var(--editor-ink);
+  font: inherit;
+  cursor: pointer;
+}
+:is(.work-delete-dialog, .work-validation-dialog) button:is([value='save'], [value='cancel'], :only-child) {
+  border-color: transparent;
+  background: var(--editor-ink);
+  color: var(--editor-paper);
+}
+#nc-root .inline-work-order-actions .work-delete-button {
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .5rem;
+  border: 0;
+  background: transparent;
+}
+#nc-root .work-delete-button svg { width: 16px; height: 16px; }
+
+#nc-root .publication-translation summary { cursor: pointer; }
+#nc-root .publication-translation label { margin-block-start: .65rem; }
+
+#nc-root [class*='-ControlPaneContainer'] [class*='-FieldLabel'] {
+  padding-inline: 0;
+  background: transparent;
+}
+
+#nc-root [class*='-ControlPaneContainer'] [class*='-ControlTopbar']:not(:has(label[for^='publications-field'])) {
+  margin-block-end: 8px;
+}
+
+#nc-root [class*='-ControlPaneContainer'] [class*='-FieldLabel']::before,
+#nc-root [class*='-ControlPaneContainer'] [class*='-FieldLabel']::after {
+  content: none;
+}
+
+#nc-root [class*='-ControlPaneContainer']
+  :is(input:not([type='checkbox'], [type='radio']), textarea) {
+  border: 1px solid var(--editor-line);
+  border-radius: 0;
+  background: var(--editor-field);
+  box-shadow: none;
+}
+
+#nc-root [class*='-ControlPaneContainer']
+  :is(input:not([type='checkbox'], [type='radio']), textarea):focus:not([data-work-required-missing]) {
+  outline: none;
+  border-color: var(--editor-ink);
+}
+
+#nc-root [class*='-ControlPaneContainer']
+  :is(.collapsible-editor:has([data-slate-editor]), div:has(> [class*='-EditorControlBar']), [class*='-EditorControlBar']) {
+  background: transparent;
+}
+
+#nc-root [class*='-ControlPaneContainer']
+  :is([data-slate-editor], [class*='-control']:has([role='combobox'])) {
+  background: var(--editor-field);
+}
+
+#nc-root [class*='-ControlPaneContainer'] .collapsible-editor:has([data-slate-editor]) {
+  border-color: var(--editor-line);
+}
+
+#nc-root [class*='-ControlPaneContainer'] .collapsible-editor :is(div:has(> [class*='-EditorControlBar']), [data-slate-editor]) {
+  border: 0;
+  box-shadow: none;
+}
+
+#nc-root [class*='-ControlPaneContainer'] ::selection {
+  color: var(--editor-ink);
+  background: var(--editor-shade);
+}
+
+#nc-root div:has(> :is([id^='featured-field'], [id^='draft-field'])[role='switch']) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 650px) {
+  #nc-root li:has(> .inline-work-order-actions:not([hidden])) {
+    flex-wrap: wrap;
+  }
+
+  #nc-root li:has(> .inline-work-order-actions:not([hidden])) > [class*='-ListCardLink'] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #nc-root .inline-work-order-actions:not([hidden]) {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    margin-inline-start: .65rem;
+    padding-block-end: .5rem;
+  }
+}
+
+#nc-root [class*='-CollectionMain']:has([class*='-GroupContainer'][id^='По разделам'])
+  [class*='-CollectionControlsContainer'] {
+  display: none;
+}
+
+#nc-root [id^='featured-field'][role='switch']:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+#nc-root .typography-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding-inline: .5rem;
+}
+#nc-root .typography-tools button {
+  padding: .3rem .5rem;
+  border: 0;
+  background: transparent;
+  color: var(--editor-ink);
+  font-size: .85rem;
+  cursor: pointer;
+}
+#nc-root .typography-tools button:hover { background: var(--editor-shade); }
+
+#nc-root [class*='-ControlPaneContainer'] input[id^='title-field'][data-work-required-missing],
+#nc-root [class*='-ControlPaneContainer'] [class*='-control']:has([data-work-required-missing]) {
+  border-color: #b3261e;
+}
